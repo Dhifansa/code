@@ -36,26 +36,35 @@ export default function Navbar({ items = defaultNavItems, className }: NavbarPro
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 w-full h-[80px] lg:h-[88px] bg-[#2c2c2c] border-b border-white/5 flex items-center justify-between px-6 md:px-10 lg:px-12 xl:px-16 transition-all duration-300",
+        "sticky top-0 z-50 w-full h-[80px] lg:h-[88px] backdrop-blur-md border-b flex items-center justify-between px-6 md:px-10 lg:px-12 xl:px-16 transition-colors duration-300 shadow-sm",
+        isOpen ? "bg-white dark:bg-zinc-950 border-gray-100 dark:border-gray-800 lg:bg-white/30 lg:dark:bg-zinc-950/80 lg:border-white/20 lg:dark:border-white/10" : "bg-white/30 dark:bg-zinc-950/80 border-white/20 dark:border-white/10",
         className
       )}
     >
       {/* Brand Logo Container */}
       <div className="relative flex items-center h-full">
-        <Link 
-          href="/" 
-          onClick={closeMenu} 
+        <Link
+          href="/"
+          onClick={closeMenu}
           className="relative flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg"
         >
           {/* Desktop/Laptop Responsive Logo */}
           <div className="relative hidden lg:block lg:w-[210px] lg:h-[46px] xl:w-[230px] xl:h-[50px] transition-transform duration-300 hover:scale-[1.02]">
             <Image
-              src="/logo-codelines.png"
+              src="/members/logo codelines.png"
               alt="CODELINES - Unnes IT Association Logo"
               fill
               sizes="(max-width: 1280px) 210px, 230px"
               priority
-              className="object-contain"
+              className="object-contain dark:hidden"
+            />
+            <Image
+              src="/logo-codelines-white.png"
+              alt="CODELINES - Unnes IT Association Logo"
+              fill
+              sizes="(max-width: 1280px) 210px, 230px"
+              priority
+              className="object-contain hidden dark:block"
             />
           </div>
           {/* Mobile/Tablet Logo */}
@@ -66,7 +75,15 @@ export default function Navbar({ items = defaultNavItems, className }: NavbarPro
               fill
               sizes="(max-width: 768px) 140px, 160px"
               priority
-              className="object-contain"
+              className="object-contain dark:hidden"
+            />
+            <Image
+              src="/logo-codelines-white.png"
+              alt="CODELINES Logo"
+              fill
+              sizes="(max-width: 768px) 140px, 160px"
+              priority
+              className="object-contain hidden dark:block"
             />
           </div>
         </Link>
@@ -89,8 +106,8 @@ export default function Navbar({ items = defaultNavItems, className }: NavbarPro
                 "relative font-sans font-semibold transition-all duration-200 ease-in-out select-none",
                 "text-[15px] xl:text-[16px]",
                 isActive
-                  ? "bg-[#d9d9d9] text-[#374151] rounded-[20px] px-4 py-[6px] xl:px-[18px] xl:py-[8px] shadow-md shadow-black/5 scale-100 font-semibold"
-                  : "text-[#e5e7eb] hover:text-white hover:scale-[1.02] px-4 py-[6px] xl:px-[18px] xl:py-[8px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg"
+                  ? "text-[#10b981] dark:text-[#34d399] font-bold px-4 py-[6px] xl:px-[18px] xl:py-[8px] scale-100"
+                  : "text-slate-500 dark:text-gray-400 hover:text-[#10b981] dark:hover:text-[#34d399] hover:scale-[1.02] px-4 py-[6px] xl:px-[18px] xl:py-[8px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg"
               )}
             >
               {item.label}
@@ -110,19 +127,19 @@ export default function Navbar({ items = defaultNavItems, className }: NavbarPro
       >
         <span
           className={cn(
-            "w-6 h-[2px] bg-[#e5e7eb] rounded-full transition-all duration-300 ease-out origin-center",
+            "w-6 h-[2px] bg-slate-700 dark:bg-gray-300 rounded-full transition-all duration-300 ease-out origin-center",
             isOpen && "rotate-45 translate-y-[8px]"
           )}
         />
         <span
           className={cn(
-            "w-6 h-[2px] bg-[#e5e7eb] rounded-full transition-all duration-200 ease-out",
+            "w-6 h-[2px] bg-slate-700 dark:bg-gray-300 rounded-full transition-all duration-200 ease-out",
             isOpen && "opacity-0 scale-x-0"
           )}
         />
         <span
           className={cn(
-            "w-6 h-[2px] bg-[#e5e7eb] rounded-full transition-all duration-300 ease-out origin-center",
+            "w-6 h-[2px] bg-slate-700 dark:bg-gray-300 rounded-full transition-all duration-300 ease-out origin-center",
             isOpen && "-rotate-45 -translate-y-[8px]"
           )}
         />
@@ -132,7 +149,7 @@ export default function Navbar({ items = defaultNavItems, className }: NavbarPro
       <div
         id="mobile-navigation-menu"
         className={cn(
-          "fixed inset-x-0 top-[80px] lg:top-[88px] z-40 w-full h-[calc(100vh-80px)] lg:h-[calc(100vh-88px)] bg-[#2c2c2c]/95 backdrop-blur-xl border-t border-white/5 flex flex-col items-center justify-start py-12 px-6 gap-6 transition-all duration-300 ease-in-out lg:hidden",
+          "fixed inset-x-0 top-[80px] lg:top-[88px] z-40 w-full h-[calc(100vh-80px)] lg:h-[calc(100vh-88px)] bg-white dark:bg-zinc-950 border-t border-gray-100 dark:border-gray-800 flex flex-col items-center justify-start py-12 px-6 gap-6 transition-all duration-300 ease-in-out lg:hidden",
           isOpen
             ? "translate-y-0 opacity-100 pointer-events-auto"
             : "-translate-y-4 opacity-0 pointer-events-none"
@@ -156,8 +173,8 @@ export default function Navbar({ items = defaultNavItems, className }: NavbarPro
                     ? "translate-y-0 opacity-100"
                     : "translate-y-4 opacity-0 pointer-events-none",
                   isActive
-                    ? "bg-[#d9d9d9] text-[#374151] font-bold shadow-md shadow-black/5"
-                    : "text-[#e5e7eb] hover:text-white hover:bg-white/5"
+                    ? "text-[#10b981] dark:text-[#34d399] font-bold"
+                    : "text-slate-500 dark:text-gray-400 hover:text-[#10b981] dark:hover:text-[#34d399] hover:bg-gray-50 dark:hover:bg-white/5"
                 )}
                 style={{
                   transitionDelay: isOpen ? `${idx * 40}ms` : "0ms",
